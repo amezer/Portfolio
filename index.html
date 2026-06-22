@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jocelyn Ho — Portfolio</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --fg: #f0ede6;
+      --accent: #c8f564;
+      --muted: #6b6b7a;
+      --card: #13131a;
+      --border: #1e1e2a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 3rem;
+      backdrop-filter: blur(12px);
+      background: rgba(10,10,15,0.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-back {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+    .nav-back:hover { color: var(--fg); }
+    .nav-back.visible { display: inline-flex; }
+
+    /* ── VIEW SYSTEM ── */
+    #view-home, #view-project {
+      transition: opacity 0.3s ease;
+    }
+    #view-project { display: none; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,245,100,0.08) 0%, transparent 70%);
+      top: 10%; right: -100px;
+      pointer-events: none;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(40px) scale(1.05); }
+    }
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-name {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-name span {
+      display: block;
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .hero-desc {
+      max-width: 540px;
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 0.85rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .hero-cta:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 7rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p strong { color: var(--fg); font-weight: 600; }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+    .tag {
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--card);
+    }
+    .about-stats { display: flex; flex-direction: column; gap: 2rem; }
+    .stat-item { border-left: 2px solid var(--accent); padding-left: 1.5rem; }
+    .stat-num  { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em; }
+    .stat-desc { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── PROJECTS ── */
+    #projects .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .project-card:hover { border-color: #2a2a3a; transform: translateY(-4px); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .project-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+    .project-links { display: flex; gap: 1.2rem; }
+    .project-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--fg);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+      transition: border-color 0.2s, color 0.2s;
+      background: none;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .project-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* ── RESUME ── */
+    #resume .resume-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+    }
+    .resume-section-head {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .exp-item { margin-bottom: 2.5rem; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.3rem;
+    }
+    .exp-role { font-size: 1rem; font-weight: 700; }
+    .exp-date { font-size: 0.78rem; color: var(--muted); }
+    .exp-org  { font-size: 0.88rem; color: var(--accent); margin-bottom: 0.6rem; }
+    .exp-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+    .skill-group { margin-bottom: 2rem; }
+    .skill-group-title { font-size: 0.8rem; font-weight: 600; color: var(--fg); margin-bottom: 0.7rem; }
+    .skill-bar-row { margin-bottom: 0.6rem; }
+    .skill-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .skill-bar-bg { height: 3px; background: var(--border); }
+    .skill-bar-fill {
+      height: 3px;
+      background: var(--accent);
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    }
+    .resume-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      border: 1px solid var(--border);
+      padding: 0.7rem 1.4rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .resume-download:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; max-width: 700px; }
+    #contact .section-title { margin-bottom: 1rem; }
+    .contact-sub { color: var(--muted); font-size: 1.05rem; margin-bottom: 3rem; }
+    .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+    .contact-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .contact-link svg { transition: transform 0.2s; }
+    .contact-link:hover { color: var(--accent); }
+    .contact-link:hover svg { transform: translateY(-3px); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── PROJECT DETAIL VIEW ── */
+    .project-hero {
+      padding: 10rem 3rem 5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .project-hero-category {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    .project-hero-title {
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 0.75rem;
+    }
+    .project-hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+    .project-hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .project-hero-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-secondary { border: 1px solid var(--border) !important; color: var(--muted); background: transparent; }
+    .btn:hover { opacity: 0.85; transform: translateY(-2px); }
+    .project-detail-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .project-detail-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 3rem 6rem;
+    }
+    .detail-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-section:last-child { border-bottom: none; }
+    .detail-section h2 {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    .detail-section p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    /* ── MEDIA UPLOAD ── */
+    .media-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .media-section h2 {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .media-slot {
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .media-slot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .media-slot .slot-label {
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .media-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      opacity: 0.7;
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      section { padding: 5rem 1.5rem; }
+      #hero { padding: 7rem 1.5rem 3rem; }
+      #about .about-grid,
+      #resume .resume-layout { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .project-hero { padding: 8rem 1.5rem 3rem; }
+      .project-detail-content { padding: 0 1.5rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" onclick="navigate('/')">JH</a>
+    <ul class="nav-links" id="nav-home-links">
+      <li><a onclick="navigate('/#about')">About</a></li>
+      <li><a onclick="navigate('/#projects')">Work</a></li>
+      <li><a onclick="navigate('/#resume')">Resume</a></li>
+      <li><a onclick="navigate('/#contact')">Contact</a></li>
+    </ul>
+    <button class="nav-back" id="nav-back" onclick="navigate('/#projects')">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11 7H3M6 4L3 7l3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All Projects
+    </button>
+  </nav>
+
+  <!-- ══ HOME VIEW ══ -->
+  <div id="view-home">
+
+    <!-- HERO -->
+    <section id="hero" style="max-width:none; padding-left:3rem; padding-right:3rem;">
+      <div class="hero-blob"></div>
+      <p class="hero-eyebrow">GT CS Grad · Incoming MSCS @ UIUC</p>
+      <h1 class="hero-name">
+        Jocelyn Ho<span>Engineer. Researcher. Builder.</span>
+      </h1>
+      <p class="hero-desc">
+        I build at the intersection of machine learning and systems — from fine-tuning LLMs and training CNNs to low-level OS work and full-stack web apps.
+      </p>
+      <button class="hero-cta" onclick="navigate('/#projects')">
+        See my work
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <p class="section-label reveal">About</p>
+      <h2 class="section-title reveal">A little about me.</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Hi, I'm Jocelyn — a <strong>CS graduate from Georgia Tech</strong> (GPA 3.79, Highest Honors) and incoming <strong>MSCS student at UIUC</strong>.</p>
+          <p>My work spans ML research, systems programming, and full-stack development. I've fine-tuned LLMs for political framing, built a CNN face recognition pipeline, modified an OS kernel, and shipped web apps in production.</p>
+          <p>I'm fluent in English, Mandarin, and Japanese (JLPT N1), and I love working at the edge of what's technically interesting.</p>
+          <div class="about-tags">
+            <span class="tag">Python</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">LLMs</span>
+            <span class="tag">Systems</span>
+            <span class="tag">Kernel Dev</span>
+            <span class="tag">Full Stack</span>
+            <span class="tag">HuggingFace</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-item">
+            <div class="stat-num">10+</div>
+            <div class="stat-desc">Projects across ML, systems, and web</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">N1</div>
+            <div class="stat-desc">JLPT Japanese proficiency</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <p class="section-label reveal">Selected Work</p>
+      <h2 class="section-title reveal">Things I've built.</h2>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume">
+      <p class="section-label reveal">Resume</p>
+      <h2 class="section-title reveal">Experience &amp; Skills.</h2>
+      <div class="resume-layout">
+        <div class="reveal">
+          <p class="resume-section-head">Experience</p>
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-role">Python &amp; Embedded Systems Instructor</span>
+              <span class="exp-date">Jul – Aug 2023</span>
+            </div>
+            <div class="exp-org">National Yang Ming Chiao Tung University — Hsinchu, Taiwan</div>
+            <p class="exp-desc">Taught programming, networking, and embedded systems concepts. Guided students through LINE bot development and RaspberryPi GPIO circuit setups. Collaborated with course instructor to improve retention strategies.</p>
+          </div>
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-role">Full Stack Developer</span>
+              <span class="exp-date">Jun – Sep 2022</span>
+            </div>
+            <div class="exp-org">National Yang Ming Chiao Tung University — Hsinchu, Taiwan</div>
+            <p class="exp-desc">Built a web app for faculty to upload and collaborate on project documents. Designed a MySQL database, implemented cookie-based auth for PDF access, and constructed responsive UI with login, section toggling, and form handling.</p>
+          </div>
+          <a href="#" class="resume-download">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v7M4 6l3 3 3-3M2 11h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download Full Resume
+          </a>
+        </div>
+        <div class="reveal">
+          <p class="resume-section-head">Skills</p>
+          <div class="skill-group">
+            <div class="skill-group-title">AI &amp; Machine Learning</div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-label"><span>PyTorch / HuggingFace</span><span>Strong</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88%"></div></div>
+            </div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-label"><span>LLMs · LoRA/PEFT</span><span>Strong</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85%"></div></div>
+            </div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-label"><span>CNNs · MTCNN · Vision</span><span>Proficient</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80%"></div></div>
+            </div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-label"><span>Sentiment Analysis · NLP</span><span>Proficient</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="78%"></div></div>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">Systems &amp; Architecture</div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-label"><span>Kernel Dev · Virtual Memory</span><span>Proficient</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="75%"></div></div>
+            </div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-label"><span>Raspberry Pi · GPIO · ESP-32</span><span>Proficient</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="78%"></div></div>
+            </div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-label"><span>Multithreading · Concurrency</span><span>Proficient</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="74%"></div></div>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-title">Development</div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-label"><span>Python</span><span>Expert</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="93%"></div></div>
+            </div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-label"><span>SQL · PHP · HTML/CSS</span><span>Proficient</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80%"></div></div>
+            </div>
+            <div class="skill-bar-row">
+              <div class="skill-bar-label"><span>Git · Heroku · Docker</span><span>Proficient</span></div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="82%"></div></div>
+            </div>
+          </div>
+          <p class="resume-section-head" style="margin-top:2.5rem;">Education</p>
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-role">M.S. Computer Science</span>
+              <span class="exp-date">Fall 2026</span>
+            </div>
+            <div class="exp-org">University of Illinois Urbana-Champaign</div>
+          </div>
+          <div class="exp-item">
+            <div class="exp-header">
+              <span class="exp-role">B.S. Computer Science</span>
+              <span class="exp-date">Aug 2022 – May 2026</span>
+            </div>
+            <div class="exp-org">Georgia Institute of Technology — Atlanta, GA</div>
+            <p class="exp-desc" style="margin-top:0.4rem;">Concentration: Intelligence, Systems &amp; Architecture · Minor: Robotics · GPA 3.79, Highest Honors</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin:0 auto; padding-top:6rem; padding-bottom:8rem;">
+      <p class="section-label reveal">Contact</p>
+      <h2 class="section-title reveal">Let's talk.</h2>
+      <p class="contact-sub reveal">I'm always open to interesting conversations, collaborations, and opportunities.</p>
+      <div class="contact-links reveal">
+        <a href="mailto:jocelyn.her.ho@gmail.com" class="contact-link">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="6" width="22" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 9l11 8 11-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Email
+        </a>
+        <a href="https://github.com/amezer" target="_blank" class="contact-link">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 3C7.925 3 3 7.925 3 14c0 4.862 3.157 8.979 7.535 10.433.55.1.752-.238.752-.53 0-.26-.01-1.13-.014-2.045-3.06.665-3.707-1.475-3.707-1.475-.5-1.27-1.222-1.608-1.222-1.608-.999-.682.076-.668.076-.668 1.104.077 1.685 1.134 1.685 1.134.981 1.681 2.573 1.196 3.2.914.1-.71.384-1.196.698-1.47-2.44-.278-5.005-1.22-5.005-5.43 0-1.2.428-2.18 1.132-2.95-.114-.277-.49-1.396.107-2.91 0 0 .923-.295 3.022 1.127A10.52 10.52 0 0114 8.384c.934.004 1.875.126 2.754.37 2.097-1.422 3.018-1.128 3.018-1.128.599 1.515.222 2.633.108 2.91.706.77 1.13 1.75 1.13 2.95 0 4.22-2.568 5.148-5.015 5.42.394.34.746 1.01.746 2.035 0 1.47-.013 2.654-.013 3.014 0 .294.198.636.754.528C21.845 22.975 25 18.86 25 14c0-6.075-4.925-11-11-11z" fill="currentColor"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/jocelyn-sh-ho" target="_blank" class="contact-link">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="3" width="22" height="22" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 12v9M8 8.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13 21v-5.5c0-1.933 2.5-2.5 3.5-.5V21M13 13v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://scholar.google.com/" target="_blank" class="contact-link">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M5 10l9-6 9 6-9 6-9-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 10v7a9 9 0 0018 0v-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M23 10v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Scholar
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Jocelyn Ho</span>
+      <span>Built with care ✦</span>
+    </footer>
+
+  </div><!-- /view-home -->
+
+  <!-- ══ PROJECT DETAIL VIEW ══ -->
+  <div id="view-project">
+    <div class="project-hero">
+      <p class="project-hero-category" id="pd-category"></p>
+      <h1 class="project-hero-title" id="pd-title"></h1>
+      <p class="project-hero-subtitle" id="pd-subtitle"></p>
+      <div class="project-hero-tags" id="pd-tags"></div>
+      <div class="project-hero-links" id="pd-links"></div>
+    </div>
+    <hr class="project-detail-divider" />
+    <div class="project-detail-content">
+      <div id="pd-sections"></div>
+      <div class="media-section">
+        <h2>Screenshots &amp; Demo</h2>
+        <div class="media-grid" id="pd-media"></div>
+        <p class="media-hint">Click a slot to preview an image. To persist images, host them and update the project data in the HTML source.</p>
+      </div>
+    </div>
+    <footer>
+      <span>© 2026 Jocelyn Ho</span>
+      <button onclick="navigate('/#projects')" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.78rem;transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--muted)'">← Back to portfolio</button>
+    </footer>
+  </div><!-- /view-project -->
+
+  <script>
+  // ── PROJECT DATA ──────────────────────────────────────────────
+  const PROJECTS = [
+    {
+      slug: 'rashomon',
+      title: 'Rashomon Revisited',
+      subtitle: 'Multi-Framing News Narratives with Large Language Models',
+      category: 'Research · NLP · LLMs',
+      tags: ['Python','PyTorch','Llama 3.1','LoRA/PEFT','HuggingFace','WMD','Distinct-n','PACE-ICE'],
+      summary: 'Fine-tuned Llama 3.1-8B with LoRA/PEFT to generate liberal, conservative, and centrist news narratives from the same factual input — studying how framing shapes perception of shared events.',
+      github: 'https://github.com/Qwerty3Yuiop/AI-Political-Perspectives',
+      demo: '',
+      paper: '',
+      sections: [
+        ['Overview', 'Inspired by the Rashomon effect — where the same event is recounted in conflicting but internally consistent ways — this project explores how LLMs can generate multiple journalistic narratives from a shared factual seed. Just as media outlets adopt liberal, conservative, or centrist framings, the model is trained to produce ideologically divergent yet coherent narratives from the same input. The work was done as a team of four at Georgia Tech.'],
+        ['Dataset', 'We scraped ~3,000 headline roundups from the AllSides Wayback Machine, each linking to 2–5 articles labeled left, center, or right by political leaning. Since AllSides pools links rather than hosting articles, each piece had to be fetched from its original outlet — dealing with inconsistent HTML, paywalls, and boilerplate. An LLM-based parsing pipeline extracted clean article text and discarded ads, navbars, and copyright footers. Articles were truncated to 5,000 characters and structured as JSON with headline, summary, and per-perspective story arrays.'],
+        ['Model & Training', 'We fine-tuned Llama 3.1-8B from HuggingFace using LoRA/PEFT for parameter-efficient training on Georgia Tech\'s PACE-ICE cluster. PEFT was chosen specifically because it adapts a large base model for stylistic targets with limited data — important given our dataset size. The fine-tuned model was compared against a prompted baseline (the same model instructed to "write from a liberal perspective") to measure whether fine-tuning adds meaningful ideological conditioning beyond prompting alone.'],
+        ['Evaluation', 'Outputs were evaluated with three methods: (1) Word Mover\'s Distance (WMD) for semantic similarity — both Topic Similarity against the factual summary and Reference Similarity against the biased target article; (2) Distinct-1/2 for lexical diversity, measuring whether outputs go beyond paraphrasing; (3) a four-dimension rubric (factual correctness, fluency, framing alignment, expression diversity) scored by an LLM evaluator.'],
+        ['Results', 'Before fine-tuning: Topic Sim 0.89, Reference Sim 0.47, Distinct-1/2 0.13/0.39. After fine-tuning: Topic Sim 0.72, Reference Sim 0.67, Distinct-1/2 0.27/0.66. The model learned to write with greater ideological alignment and lexical diversity, at the cost of some factual faithfulness — an expected trade-off when optimizing for framing over accuracy.'],
+        ['Key Finding', 'An ablation revealed a fundamental data issue: AllSides labels articles by the political bias of the news source, not the actual bias of the text. Many articles were mislabeled as a result. The model learned to associate source-level signals (e.g., Fox News copyright text) with political labels rather than learning genuine framing differences — a clear case of garbage in, garbage out. Despite this, the LLM still identified a statistical relationship in the data, showing both the power and the brittleness of LLM fine-tuning on noisy labels.'],
+      ],
+      media: [
+        'images/rashomon-pipeline.png',
+        'images/rashomon-metrics.png',
+        'images/rashomon-distinct.png',
+      ],
+      paper: 'rashomon-report.pdf',
+      paperLabel: 'Full Report →',
+    },
+    {
+      slug: 'deepface',
+      title: 'Recreating DeepFace',
+      subtitle: 'Recreating Experiments from the DeepFace Paper',
+      category: 'ML · Computer Vision',
+      tags: ['Python','TensorFlow','VGG16','MTCNN','CNN','ImageNet','VGG-Face2','YouTube Faces'],
+      summary: 'Recreated and extended Facebook\'s DeepFace system using a modern CNN pipeline — fine-tuning VGG16 with MTCNN alignment across two datasets, achieving 96.86% accuracy on YouTube Faces and exceeding the original paper\'s benchmark.',
+      github: 'https://github.com/acandelmo3/ML4641/tree/main',
+      demo: '',
+      paper: 'deepface-report.pdf',
+      paperLabel: 'Full Report →',
+      sections: [
+        ['Overview', 'DeepFace (2014) was the first facial recognition system to approach human-level accuracy, achieving 97.35% on the LFW benchmark. This project recreates and extends its experiments using a modern pipeline: MTCNN for face detection and alignment, a modified VGG16 pretrained on ImageNet, and public datasets in place of Facebook\'s proprietary SFC dataset. Built as a team of three for CS4641 at Georgia Tech.'],
+        ['Pipeline', 'Face images are first processed through MTCNN to detect facial landmarks, crop, and geometrically align each face. Aligned images are resized to 224×224 and normalized before being passed into a modified VGG16 — pretrained ImageNet weights, classification head replaced with global average pooling and dense layers with softmax output. Trained with Adam optimizer (batch size 16, 15 epochs) on both a 173-class VGG-Face2 subset and subsets of the YouTube Faces (YTF) dataset.'],
+        ['Experiments', 'Three experiments were run mirroring the original paper: (1) varying class count (57, 114, 173 identities) — fewer classes improved accuracy as the task got simpler; (2) varying training data size (10%, 20%, 50%, 100%) — accuracy dropped sharply with less data, confirming the model\'s dependence on volume; (3) varying network depth (full, medium, shallow VGG16) — the medium-depth model outperformed the full model, likely due to overfitting on the smaller dataset, while shallow completely failed.'],
+        ['Results', 'Best result: Medium-depth VGG16 on YTF with 100 subjects achieved 96.86% accuracy — exceeding the original DeepFace\'s 92.5% on YTF. On VGG-Face2 (173 classes), the medium-depth model reached 52.04% accuracy, with the shallow model collapsing to 7.20%. The key takeaway: dataset size and network depth must be matched carefully; more depth is not always better with limited data.'],
+      ],
+      media: [
+        'images/deepface-classes.png',
+        'images/deepface-datasize.png',
+        'images/deepface-depth.png',
+      ],
+    },
+    {
+      slug: 'pomo',
+      title: 'Pomo: Pomodoro Robot',
+      subtitle: 'An Interactive Desktop Productivity Companion',
+      category: 'Embedded Systems · IoT',
+      tags: ['C++','Arduino','ESP32-S3','uLCD','NeoPixel','ToF Sensor','WiFi','State Machine'],
+      summary: 'A physical Pomodoro timer robot built on the UM Tiny S3. Hosts its own WiFi webpage for timers and todos, displays facial expressions on a uLCD, reacts to user presence via a ToF sensor, and uses NeoPixel LEDs and a buzzer for feedback.',
+      github: 'https://github.com/amezer/ECE4180_Final_Project',
+      demo: '',
+      paper: '',
+      sections: [
+        ['Overview', 'Pomo is an interactive desktop robot assistant built for ECE4180 at Georgia Tech. Unlike a standard Pomodoro timer, Pomo is designed to feel like a companion — it hosts a private WiFi webpage where users can set timers and manage a todo list, displays animated facial expressions on a uLCD, reacts to user presence via a Time-of-Flight sensor, and gives color and audio feedback through NeoPixel LEDs and a buzzer. A servo controls head movement on the x-axis.'],
+        ['Hardware', 'Built on the UM Tiny S3 (ESP32-S3), chosen for its dual-core architecture — one core handles the WiFi server and timer logic, the other drives the uLCD display. Peripherals: uLCD-144-G2 for facial expressions, NeoPixel stick for color-coded state feedback, VL53L0X ToF sensor for presence detection, a servo for head motion, a buzzer for timer alerts, and push buttons for cycling through favorite colors.'],
+        ['State Machine', 'Pomo operates as a finite state machine with five states: Idle (default, NeoPixel shows user\'s chosen color), Happy (triggered when user is detected nearby), Sleep (WiFi, LEDs, and servo disabled to save power), Interactive (timer is active, countdown shown on screen), and Harvest (triggered when a task\'s timer completes, showing how many Pomodoros were logged for that task).'],
+        ['Web Interface & Personalization', 'Pomo hosts a WiFi access point ("Pomo") and serves a webpage accessible from any device on the network. Users can set timers, manage a todo list, and configure a username stored in non-volatile memory. The webpage color theme updates to match the user\'s favorite color — set physically via push buttons — making each Pomo feel personalized.'],
+        ['Engineering Challenges', 'Key problems solved: uLCD flickering fixed by switching from ESP32-C6 to UM Tiny S3 for faster draw speeds; timer/display sync resolved by splitting tasks across dual cores; WiFi instability fixed by adding delays between API calls and lowering TX power; a ToF sensor short caused by poor soldering required resoldering to fix serial recognition.'],
+      ],
+      media: [
+        { src: 'https://github.com/amezer/ECE4180_Final_Project/raw/main/state_machine.png', span: 2 },
+        { src: 'https://github.com/amezer/ECE4180_Final_Project/raw/main/demo/idle.jpg' },
+        { src: 'https://github.com/amezer/ECE4180_Final_Project/raw/main/demo/timer.jpg' },
+        { src: 'https://github.com/amezer/ECE4180_Final_Project/raw/main/demo/happy.png' },
+        { src: 'https://github.com/amezer/ECE4180_Final_Project/raw/main/demo/harvest.jpg' },
+        { src: 'https://github.com/amezer/ECE4180_Final_Project/raw/main/demo/webpage.png', span: 2 },
+      ],
+      mediaColumns: 2,
+    },
+    {
+      slug: 'photo-sharing',
+      title: 'PhotoShare',
+      subtitle: 'A Full-Stack Social Photo Sharing App',
+      category: 'Full Stack · React · Supabase',
+      tags: ['React','Vite','Supabase','PostgreSQL','Vercel','JavaScript'],
+      summary: 'Started as a PHP/MySQL class project, then rebuilt from scratch using vibe coding — modernizing the stack to React + Supabase + Vercel and adding a real-time feed, follows, likes, nested comments, and more.',
+      github: 'https://github.com/amezer/PhotoShare',
+      demo: 'https://photo-share-jet.vercel.app',
+      paper: 'https://github.com/amezer/Photo-sharing-app',
+      paperLabel: 'Original v1 →',
+      sections: [
+        ['Origin', 'This project started as a photo sharing app built from scratch for a class — pure PHP, hardcoded CSS/HTML, and a MySQL backend deployed on Heroku. It covered the core features: user auth via cookies, photo uploads, comments, replies, and user profiles. That original version lives at github.com/amezer/Photo-sharing-app.'],
+        ['Rework — PhotoShare', 'After the class, I rebuilt it from the ground up as PhotoShare using vibe coding with Claude — modernizing the entire stack to React + Vite + Supabase (PostgreSQL, Auth, Storage) and deploying on Vercel. The goal was to take the same product idea and see what it looks like built with a modern stack and AI-assisted development.'],
+        ['What\'s New', 'The rework added a real-time personalized feed, drag-and-paste photo upload, nested comment threads, a follow system with follower counts, user search, and full mobile responsiveness — none of which existed in the original. The codebase went from 20+ scattered PHP files to a clean component-based React app.'],
+      ],
+      media: [
+        'images/photoshare-login.png',
+        'images/photoshare-feed.png',
+        'images/photoshare-profile.png',
+        'images/photoshare-modal.png',
+        'images/photoshare-search.png',
+        'images/photoshare-upload.png',
+      ],
+    },
+  ];
+
+  // ── ROUTER ────────────────────────────────────────────────────
+  function navigate(path) {
+    window.location.hash = path === '/' ? '' : path.replace(/^#/, '');
+    handleRoute();
+  }
+
+  function handleRoute() {
+    const hash = window.location.hash.replace(/^#/, '') || '/';
+    const projectMatch = hash.match(/^\/project\/([^/]+)/);
+
+    if (projectMatch) {
+      const slug = projectMatch[1];
+      const project = PROJECTS.find(p => p.slug === slug);
+      if (project) { showProject(project); return; }
+    }
+
+    showHome(hash);
+  }
+
+  // ── HOME VIEW ─────────────────────────────────────────────────
+  function showHome(hash) {
+    document.getElementById('view-home').style.display = '';
+    document.getElementById('view-project').style.display = 'none';
+    document.getElementById('nav-home-links').style.display = '';
+    document.getElementById('nav-back').classList.remove('visible');
+    document.title = 'Jocelyn Ho — Portfolio';
+
+    // Scroll to anchor after render
+    requestAnimationFrame(() => {
+      const anchor = hash.replace(/^\//, '').replace(/^#/, '');
+      if (anchor && anchor !== '/') {
+        const el = document.getElementById(anchor);
+        if (el) { setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 50); }
+      } else {
+        window.scrollTo(0, 0);
+      }
+      initReveal();
+      initSkillBars();
+    });
+  }
+
+  // ── PROJECT VIEW ──────────────────────────────────────────────
+  function showProject(p) {
+    document.getElementById('view-home').style.display = 'none';
+    const vp = document.getElementById('view-project');
+    vp.style.display = 'block';
+    document.getElementById('nav-home-links').style.display = 'none';
+    document.getElementById('nav-back').classList.add('visible');
+    document.title = `${p.title} — Jocelyn Ho`;
+    window.scrollTo(0, 0);
+
+    // Populate
+    document.getElementById('pd-category').textContent = p.category;
+    document.getElementById('pd-title').textContent = p.title;
+    document.getElementById('pd-subtitle').textContent = p.subtitle;
+
+    document.getElementById('pd-tags').innerHTML =
+      p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
+    const linksEl = document.getElementById('pd-links');
+    let linksHtml = '';
+    if (p.github) linksHtml += `<a href="${p.github}" target="_blank" class="btn btn-primary">GitHub <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
+    if (p.demo)   linksHtml += `<a href="${p.demo}" target="_blank" class="btn btn-secondary">Live Demo →</a>`;
+    if (p.paper)  linksHtml += `<a href="${p.paper}" target="_blank" class="btn btn-secondary">${p.paperLabel || 'Paper →'}</a>`;
+    linksEl.innerHTML = linksHtml;
+
+    document.getElementById('pd-sections').innerHTML = p.sections.map(([h, body]) => `
+      <div class="detail-section">
+        <h2>${h}</h2>
+        <p>${body}</p>
+      </div>`).join('');
+
+    // Media slots
+    const mediaEl = document.getElementById('pd-media');
+    mediaEl.style.gridTemplateColumns = p.mediaColumns ? `repeat(${p.mediaColumns}, 1fr)` : '1fr';
+    const slots = (p.media || []).map(item => {
+      const src  = typeof item === 'string' ? item : item.src;
+      const span = typeof item === 'object' && item.span ? `style="grid-column:span ${item.span}"` : '';
+      return `<div class="media-slot" ${span}><img src="${src}" /></div>`;
+    }).join('');
+    mediaEl.innerHTML = slots;
+  }
+
+  function previewMedia(input) {
+    if (!input.files[0]) return;
+    const url = URL.createObjectURL(input.files[0]);
+    const slot = input.closest('.media-slot');
+    const label = slot.querySelector('.slot-label');
+    const img = document.createElement('img');
+    img.src = url;
+    slot.insertBefore(img, slot.firstChild);
+    if (label) label.style.display = 'none';
+    input.style.display = 'none';
+  }
+
+  // ── PROJECT CARDS ─────────────────────────────────────────────
+  function renderProjectCards() {
+    const grid = document.getElementById('projects-grid');
+    grid.innerHTML = PROJECTS.map(p => `
+      <div class="project-card reveal" onclick="navigate('/project/${p.slug}')">
+        <div class="project-tag">${p.category}</div>
+        <h3 class="project-title">${p.title}</h3>
+        <p class="project-desc">${p.summary}</p>
+        <div class="project-links">
+          <button class="project-link" onclick="event.stopPropagation(); navigate('/project/${p.slug}')">View Project →</button>
+          ${p.github ? `<a href="${p.github}" target="_blank" class="project-link" onclick="event.stopPropagation()">GitHub →</a>` : ''}
+        </div>
+      </div>`).join('');
+  }
+
+  // ── SCROLL REVEAL ─────────────────────────────────────────────
+  let revealObserver;
+  function initReveal() {
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('#view-home .reveal').forEach(el => {
+      el.classList.remove('visible');
+      revealObserver.observe(el);
+    });
+  }
+
+  // ── SKILL BARS ────────────────────────────────────────────────
+  function initSkillBars() {
+    const resumeEl = document.getElementById('resume');
+    if (!resumeEl) return;
+    const barObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+          });
+        }
+      });
+    }, { threshold: 0.2 });
+    barObs.observe(resumeEl);
+  }
+
+  // ── BOOT ──────────────────────────────────────────────────────
+  renderProjectCards();
+  handleRoute();
+  window.addEventListener('hashchange', handleRoute);
+  </script>
+</body>
+</html>
